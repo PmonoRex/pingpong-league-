@@ -428,7 +428,7 @@
         if (!bad) setTimeout(load, 1500);
         return;
       }
-      if (Date.now() - t0 > 15 * 60000) {
+      if (Date.now() - t0 > 50 * 60000) {
         if (courier) { courier.hold = false; courier.fail = true; }
         cmdStatus("ยังไม่มีผลตอบกลับ — คอมอาจปิดอยู่ หรือโปรแกรม office_agent ไม่ได้รัน", "neg");
         btns.forEach((b) => (b.disabled = false));
