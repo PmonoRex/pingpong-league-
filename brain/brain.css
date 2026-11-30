@@ -1,0 +1,51 @@
+/* ห้องสมุด (Second Brain): searchable notes + idea inbox, in the same arena look as the trade pages. */
+.brain { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 900px) { .brain { grid-template-columns: 340px 1fr; align-items: start; } .brain .side { position: sticky; top: 14px; } }
+.side { display: grid; gap: 14px; }
+
+textarea, input[type=search] { width: 100%; border-radius: var(--r-sm); border: 1px solid var(--line2); background: var(--field);
+  color: var(--text); font: 15px/1.5 var(--body); padding: 10px 12px; }
+textarea { min-height: 84px; resize: vertical; }
+input[type=search] { min-height: 46px; }
+textarea:focus, input[type=search]:focus { outline: none; border-color: var(--red-hi); box-shadow: 0 0 0 3px rgba(255,71,82,.18); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chip { min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.chip[aria-pressed="true"] { color: #fff; border-color: #ff5c66; background: rgba(216,30,41,.35); }
+.idea-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.ideas { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.ideas li { padding: 10px 12px; border-radius: var(--r-sm); background: var(--panel2); border: 1px solid var(--line); }
+.ideas .t { overflow-wrap: anywhere; }
+.ideas .m { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.ideas .m button { min-height: 30px; padding: 0 10px; font-size: 12px; }
+.ideas li.done .t { color: var(--muted); text-decoration: line-through; }
+.msg { min-height: 18px; font-size: 12px; color: var(--muted); }
+
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.docs a { display: block; padding: 12px 14px; border-radius: var(--r-sm); background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+.docs a:hover { border-color: rgba(255,71,82,.45); }
+.docs a[aria-current="true"] { border-color: #ff5c66; box-shadow: inset 0 0 0 1px rgba(255,71,82,.3); }
+.docs b { font: 600 15px/1.3 var(--display); display: block; }
+.docs .area { font-size: 11px; color: var(--red-hi); font-weight: 700; }
+.docs .snip { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+mark { background: rgba(245,184,11,.28); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+.doc { min-width: 0; }
+.doc .back { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 8px; }
+.md { overflow-wrap: anywhere; color: var(--text2); }
+.md h1 { font: italic 800 26px/1.15 var(--display); color: #fff; margin: 4px 0 12px; }
+.md h2 { font: 600 18px/1.3 var(--display); color: #fff; margin: 22px 0 8px; }
+.md h3 { font: 600 15px/1.3 var(--display); color: #fff; margin: 16px 0 6px; }
+.md p { margin: 8px 0; }
+.md ul { margin: 6px 0; padding-left: 20px; }
+.md li { margin: 3px 0; }
+.md li.task { list-style: none; margin-left: -20px; }
+.md li.task::before { content: "☐ "; color: var(--muted); }
+.md li.task.ok::before { content: "☑ "; color: var(--win); }
+.md code { background: var(--panel3); border-radius: 5px; padding: 1px 5px; font-size: 12.5px; }
+.md strong { color: #fff; }
+.md .tbl { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.md table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.md td, .md th { white-space: normal; min-width: 90px; }
+.md .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.empty { padding: 18px; text-align: center; color: var(--muted); }
