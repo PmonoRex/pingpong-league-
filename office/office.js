@@ -54,7 +54,34 @@
     return { agents, stat: `Balance ${plain(acc.balance)} · <span class="${net > 0 ? "pos" : net < 0 ? "neg" : ""}">${money(net)}</span>` };
   }
 
-  function autoRoom(row) {
+  // Desks fed by the 'office' row that tools/office_agent.py pushes every 5 minutes.
+  const thDate = (iso) => iso ? new Date(iso).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  function storyDesk(s) {
+    const d = { id: "a-story", name: "ทีมคลิปรอดได้ถ้ารู้", role: "การ์ตูนสั้นความปลอดภัย ลง YouTube / FB+IG / TikTok", hair: HAIR[0], shirt: SHIRT[2],
+      links: [{ href: "https://www.youtube.com/channel/UC_XNK7deDwqhHAmtKAAvSgQ/shorts", label: "ช่อง YouTube" }] };
+    if (!s) return { ...d, st: "unknown", bubble: "—", lines: [["ข้อมูล", "ยังไม่มีข้อมูลจากคอม"]] };
+    const soon = s.next && Date.parse(s.next.at) - Date.now() < 3 * 3600000;
+    return { ...d,
+      st: !s.queue ? "error" : soon ? "busy" : s.queue <= 1 ? "idle" : "online",
+      bubble: !s.queue ? "คิวหมด!" : `คิว ${s.queue} คลิป`,
+      lines: [["คลิปถัดไป", s.next ? `${esc(s.next.title)} · ${thDate(s.next.at)}` : "—"],
+              ["คิวถึง", s.queue_until ? thDate(s.queue_until) : '<span class="neg">ไม่มีคลิปตั้งเวลาไว้</span>'],
+              ["ลงล่าสุด", s.last ? `${esc(s.last.title)} · ${thDate(s.last.at)}` : "—"],
+              ["ตอนในคิวที่บันทึก", `${s.episodes} ตอน`]] };
+  }
+  function groupDesk(g) {
+    const d = { id: "a-group", name: "ฝ่ายคอมเมนต์กลุ่ม", role: "แนะนำสินค้าในกลุ่ม Facebook (ลิงก์ Sub ID fbgroup)", hair: HAIR[8], shirt: SHIRT[5],
+      links: [{ href: "https://www.facebook.com/groups/desksetupmarketplace/", label: "กลุ่มโต๊ะคอม" }] };
+    if (!g) return { ...d, st: "unknown", bubble: "—", lines: [["ข้อมูล", "ยังไม่มีข้อมูลจากคอม"]] };
+    return { ...d,
+      st: g.today ? "busy" : g.comments ? "idle" : "unknown",
+      bubble: g.today ? `วันนี้ ${g.today} คอมเมนต์` : "รอโพสต์ใหม่",
+      lines: [["คอมเมนต์ทั้งหมด", `${g.comments} โพสต์ ใน ${g.groups} กลุ่ม`],
+              ["ล่าสุด", g.last ? `${esc(g.last.product)} · ตอบ "${esc(g.last.question)}" · ${thDate(g.last.at)}` : "—"],
+              ["คลิกจากลิงก์กลุ่ม", g.clicks == null ? "ยังไม่มีรายงานคลิกในเครื่อง" : `${g.clicks} คลิก (รายงาน Shopee ล่าสุด ${thDate(g.clicks_report_at)})`]] };
+  }
+
+  function autoRoom(row, off) {
     const s = row && row.summary;
     if (!s || !s.totals) return { agents: [], note: "ยังไม่มีข้อมูลจากคอม" };
     const st = s.status || {}, t = s.totals, posts = s.posts || [];
@@ -86,10 +113,8 @@
       },
       yt("sleep", "ช่อง Deep Sleep", "a-sleep", 4),
       yt("freq", "ช่อง Solfeggio", "a-freq", 6),
-      { id: "a-story", name: "ทีมคลิปรอดได้ถ้ารู้", role: "การ์ตูนสั้นความปลอดภัย ลง YouTube/FB/IG/TikTok", st: "unknown", bubble: "—", hair: HAIR[0], shirt: SHIRT[2],
-        lines: [["ข้อมูล", "จะต่อในขั้นถัดไป"]], links: [] },
-      { id: "a-group", name: "ฝ่ายคอมเมนต์กลุ่ม", role: "แนะนำสินค้าในกลุ่ม Facebook", st: "unknown", bubble: "—", hair: HAIR[8], shirt: SHIRT[5],
-        lines: [["ข้อมูล", "จะต่อในขั้นถัดไป"]], links: [] },
+      storyDesk(off && off.summary && off.summary.story),
+      groupDesk(off && off.summary && off.summary.groups),
     ];
     return { agents, stat: `โพสต์วันนี้ ${t.posts_today ?? 0} · 7 วัน ${t.posts_7d ?? 0}` };
   }
@@ -425,9 +450,9 @@
       state.ages[id === "demo" ? "trade" : id] = Math.round((Date.now() - new Date(data.updated_at).getTime()) / 60000);
       return data;
     };
-    const [demo, auto] = await Promise.all([get("demo").catch(() => null), get("automation").catch(() => null)]);
+    const [demo, auto, off] = await Promise.all([get("demo").catch(() => null), get("automation").catch(() => null), get("office").catch(() => null)]);
     state.rooms.trade = tradeRoom(demo);
-    state.rooms.automation = autoRoom(auto);
+    state.rooms.automation = autoRoom(auto, off);
     Object.assign(state.rooms, staticRooms);
     ROOMS.forEach((rm) => (state.rooms[rm.id].agents || []).forEach((a) => { a.room = rm.id; }));
     state.canvases = ROOMS.map(layoutRoom);
