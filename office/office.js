@@ -339,7 +339,7 @@
     root.innerHTML = `
       <header class="top">
         <div><h1>Dopdep Office</h1><div class="meta"><span>${esc(user.email)}</span><span id="upd">กำลังโหลด…</span></div></div>
-        <nav><a href="${base}portal/">พอร์ทัล</a> <a href="#" id="out">ออกจากระบบ</a></nav>
+        <nav><a href="${base}brain/">📚 ห้องสมุด</a> <a href="${base}portal/">พอร์ทัล</a> <a href="#" id="out">ออกจากระบบ</a></nav>
       </header>
       <div class="legend">${["busy", "online", "idle", "off", "error"].map((k) => `<span class="pill ${ST[k].tone}">${ST[k].th}</span>`).join("")}</div>
       <section class="rooms">${ROOMS.map((rm) => `

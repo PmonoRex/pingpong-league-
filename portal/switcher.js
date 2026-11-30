@@ -8,7 +8,7 @@
     { id: "trade", icon: "📈", title: "Dopdep Trade", desc: "บอทเทรดทองบนบัญชี Demo — ดูผล และเลือกกลยุทธ์ที่จะรัน", match: /\/trade\//,
       links: [{ href: base + "trade/", label: "แดชบอร์ด", primary: true }, { href: base + "trade/admin.html", label: "เลือกกลยุทธ์" }] },
     { id: "pingpong", icon: "🏓", title: "Pingpong League", desc: "ลีกปิงปอง — ตารางแข่ง สถิติ ทายผล และหน้าจัดการลีก",
-      match: /\/pingpong-league-\/(?!trade\/|portal\/|automation\/|office\/)/,
+      match: /\/pingpong-league-\/(?!trade\/|portal\/|automation\/|office\/|brain\/)/,
       links: [{ href: base + "admin.html", label: "จัดการลีก", primary: true }, { href: base + "index.html", label: "หน้าหลัก" },
               { href: base + "stats.html", label: "สถิติ" }, { href: base + "predictions.html", label: "ทายผล" }] },
     { id: "automation", icon: "🤖", title: "Automation", desc: "โพสต์สินค้า Affiliate ลงเพจ Facebook และช่อง YouTube อัตโนมัติ", match: /\/automation\//,
@@ -17,6 +17,8 @@
       links: [{ href: "https://pmonorex.github.io/ngenchad-finance/", label: "เปิด", primary: true }] },
     { id: "office", icon: "🏢", title: "Dopdep Office", desc: "ออฟฟิศพิกเซล — ดูสถานะทุกระบบในที่เดียว และสั่งงานคอมได้", match: /\/office\//,
       links: [{ href: base + "office/", label: "เข้าออฟฟิศ", primary: true }] },
+    { id: "brain", icon: "📚", title: "ห้องสมุด", desc: "Second Brain — ค้นความรู้ทุกระบบ และจดไอเดียจากมือถือ", match: /\/brain\//,
+      links: [{ href: base + "brain/", label: "เปิดสมุด", primary: true }, { href: base + "brain/#doc=todo", label: "เรื่องที่ค้าง" }] },
   ];
   window.DopdepApps = APPS;
 
