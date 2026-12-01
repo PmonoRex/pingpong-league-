@@ -12,6 +12,10 @@
     return esc(s)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (_, slug, label) => {   // Obsidian wikilink
+        const d = state.docs.find((x) => x.slug === slug);
+        return `<a href="#doc=${slug}">${label || esc(d ? d.title : slug)}</a>`;
+      })
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
         const doc = href.match(/^([\w-]+)\.md$/);
         if (doc) return `<a href="#doc=${doc[1]}">${t}</a>`;
@@ -57,7 +61,7 @@
     return state.docs
       .filter((d) => !state.area || d.area === state.area)
       .map((d) => {
-        d.plain = d.plain || d.body.replace(/[#*`|>]+/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/-{3,}/g, " ");
+        d.plain = d.plain || d.body.replace(/[#*`|>]+/g, " ").replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (_, s, l) => l || s).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/-{3,}/g, " ");
         const hay = norm(d.title + " " + d.plain);
         if (!words.every((w) => hay.includes(w))) return null;
         let snip = "";
@@ -182,7 +186,7 @@
   async function loadDocs() {
     const { data, error } = await sb.from("brain_docs").select("slug,title,area,body,updated_at");
     if (error) { root.querySelector("#upd").textContent = "โหลดไม่ได้: " + error.message; return; }
-    const first = ["README", "todo", "ideas", "timeline"];
+    const first = ["Home", "todo", "Journal", "ideas", "timeline"];
     state.docs = (data || []).map((d) => ({ ...d, order: first.includes(d.slug) ? first.indexOf(d.slug) : 10 }))
       .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "th"));
     const newest = Math.max(0, ...state.docs.map((d) => Date.parse(d.updated_at)));
