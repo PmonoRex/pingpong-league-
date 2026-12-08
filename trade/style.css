@@ -196,3 +196,8 @@ html.pt-in::before { animation: bladeOut .55s var(--ease) both .05s; }
   .kpi:hover, .cal .win:hover, .cal .loss:hover, .app:hover, button:active:not(:disabled), nav a:active, .app .links a:active { transform: none !important; }
   html.pt-out::before, html.pt-in::before { display: none; }
 }
+
+/* go-live progress */
+.bar { height: 5px; margin-top: 5px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
+
