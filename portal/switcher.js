@@ -6,7 +6,7 @@
   const base = new URL("..", script.src).href;   // site root (portal/ sits one level down)
   const APPS = [
     { id: "trade", icon: "📈", title: "Dopdep Trade", desc: "บอทเทรดทองบนบัญชี Demo — ดูผล และเลือกกลยุทธ์ที่จะรัน", match: /\/trade\//,
-      links: [{ href: base + "trade/", label: "แดชบอร์ด", primary: true }, { href: base + "trade/admin.html", label: "เลือกกลยุทธ์" }] },
+      links: [{ href: base + "trade/", label: "แดชบอร์ด", primary: true }, { href: base + "trade/golive.html", label: "เกณฑ์ใช้จริง" }, { href: base + "trade/admin.html", label: "เลือกกลยุทธ์" }] },
     { id: "pingpong", icon: "🏓", title: "Pingpong League", desc: "ลีกปิงปอง — ตารางแข่ง สถิติ ทายผล และหน้าจัดการลีก",
       match: /\/pingpong-league-\/(?!trade\/|portal\/|automation\/|office\/|brain\/)/,
       links: [{ href: base + "admin.html", label: "จัดการลีก", primary: true }, { href: base + "index.html", label: "หน้าหลัก" },
